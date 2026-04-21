@@ -1,0 +1,18 @@
+"""Optional userSetup.py that auto-adds the tool to Maya's script path.
+
+Copy this file to your ``MAYA_APP_DIR/scripts/userSetup.py`` (without the
+``.template`` suffix) and edit ``REPO`` below.
+
+Maya executes ``userSetup.py`` once on start-up, so the tool becomes importable
+in every session without re-running the installer.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+REPO = os.path.expanduser("~/Desktop/maya-ribbon-rig-tool")
+
+if os.path.isdir(REPO) and REPO not in sys.path:
+    sys.path.insert(0, REPO)

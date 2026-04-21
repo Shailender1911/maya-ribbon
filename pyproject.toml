@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ribbon-rig"
+version = "0.1.0"
+description = "Ribbon rig builder for Autodesk Maya 2022-2024"
+readme = "README.md"
+requires-python = ">=3.7"
+license = { text = "MIT" }
+authors = [{ name = "Shailender Kumar" }]
+keywords = ["maya", "rigging", "ribbon", "character", "animation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+[tool.setuptools.packages.find]
+include = ["ribbon_rig*"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -q"
+markers = [
+    "maya: integration test requiring a live Maya/mayapy session",
+]
